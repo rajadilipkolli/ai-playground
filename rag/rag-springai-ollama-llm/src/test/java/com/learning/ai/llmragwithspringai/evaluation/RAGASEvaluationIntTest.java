@@ -70,9 +70,16 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
 
         List<Document> documentList = contextList.stream().map(Document::new).toList();
         if (!entry.expectedContextKeywords().isEmpty()) {
-            assertThat(documentList)
-                    .as("RAG pipeline should retrieve context for question: " + entry.question())
-                    .isNotEmpty();
+            boolean contextMatchesExpectedKeywords = contextList.stream()
+                    .map(String::toLowerCase)
+                    .anyMatch(context -> entry.expectedContextKeywords().stream()
+                            .map(String::toLowerCase)
+                            .anyMatch(context::contains));
+            assertThat(contextMatchesExpectedKeywords)
+                    .as("Retrieved context for question '" + entry.question()
+                            + "' should contain an expected keyword " + entry.expectedContextKeywords()
+                            + "; retrieved contexts: " + contextList)
+                    .isTrue();
         }
         RagasEvaluationRequest evaluationRequest =
                 new RagasEvaluationRequest(entry.question(), documentList, responseText, entry.groundTruthAnswer());
@@ -98,7 +105,9 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
                     .isTrue();
 
             assertThat(contextPrecisionResponse.isPass())
-                    .as("Context Precision evaluation should pass (Score: " + contextPrecisionResponse.getScore() + ")")
+                    .as("Context Precision evaluation should pass for question '" + entry.question()
+                            + "' with retrieved contexts " + contextList
+                            + " (Score: " + contextPrecisionResponse.getScore() + ")")
                     .isTrue();
         }
 
