@@ -19,8 +19,10 @@ import org.springframework.ai.document.Document;
 import org.springframework.ai.evaluation.EvaluationResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
+import org.springframework.test.context.TestPropertySource;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestPropertySource(properties = "rag.query.self-querying-enabled=false")
 class RAGASEvaluationIntTest extends AbstractIntegrationTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RAGASEvaluationIntTest.class);
@@ -36,6 +38,16 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
     @BeforeAll
     void setUp() {
         dataIndexerService.loadData(pdfResource, "profile", "cricket_board", "sports");
+        Integer seededDocumentCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM vector_store WHERE metadata->>'source_filename' = ? AND metadata->>'documentType' = ? AND metadata->>'owner' = ? AND metadata->>'category' = ?",
+                Integer.class,
+                "Rohit_Gurunath_Sharma.pdf",
+                "profile",
+                "cricket_board",
+                "sports");
+        assertThat(seededDocumentCount).as("The RAG evaluation fixture should be seeded in the test vector store")
+                .isNotNull()
+                .isPositive();
         this.relevancyEvaluator = new RelevancyEvaluator(chatClientBuilder);
         this.faithfulnessEvaluator = new FaithfulnessEvaluator(chatClientBuilder);
         this.contextPrecisionEvaluator = new ContextPrecisionEvaluator(chatClientBuilder);
