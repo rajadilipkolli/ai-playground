@@ -1,10 +1,8 @@
 package com.learning.ai.llmragwithspringai.config;
 
 import com.learning.ai.llmragwithspringai.exception.PdfSizeLimitExceededException;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.ConstraintViolationException;
-import java.net.URI;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -29,8 +27,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    ProblemDetail onException(
-            MethodArgumentNotValidException methodArgumentNotValidException, HttpServletRequest request) {
+    ProblemDetail onException(MethodArgumentNotValidException methodArgumentNotValidException) {
         ProblemDetail problemDetail =
                 ProblemDetail.forStatusAndDetail(HttpStatusCode.valueOf(400), "Invalid request content.");
         problemDetail.setTitle("Constraint Violation");
@@ -46,12 +43,12 @@ public class GlobalExceptionHandler {
                 .sorted(Comparator.comparing(ApiValidationError::field))
                 .toList();
         problemDetail.setProperty("violations", validationErrorsList);
-        return setRequestInstance(problemDetail, request);
+        return problemDetail;
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    ProblemDetail onException(ConstraintViolationException constraintViolationException, HttpServletRequest request) {
+    ProblemDetail onException(ConstraintViolationException constraintViolationException) {
         ProblemDetail problemDetail =
                 ProblemDetail.forStatusAndDetail(HttpStatusCode.valueOf(400), "Invalid request content.");
         problemDetail.setTitle("Constraint Violation");
@@ -64,22 +61,21 @@ public class GlobalExceptionHandler {
                 .sorted(Comparator.comparing(ApiValidationError::field))
                 .toList();
         problemDetail.setProperty("violations", validationErrorsList);
-        return setRequestInstance(problemDetail, request);
+        return problemDetail;
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    ProblemDetail onException(HttpMessageNotReadableException exception, HttpServletRequest request) {
+    ProblemDetail onException(HttpMessageNotReadableException exception) {
         ProblemDetail problemDetail =
                 ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Failed to read request");
         problemDetail.setTitle(HttpStatus.BAD_REQUEST.getReasonPhrase());
-        return setRequestInstance(problemDetail, request);
+        return problemDetail;
     }
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     @ResponseStatus(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
-    ProblemDetail onException(
-            HttpMediaTypeNotSupportedException exception, HttpServletRequest request, HttpServletResponse response) {
+    ProblemDetail onException(HttpMediaTypeNotSupportedException exception, HttpServletResponse response) {
         if (!exception.getSupportedMediaTypes().isEmpty()) {
             response.setHeader(HttpHeaders.ACCEPT, MimeTypeUtils.toString(exception.getSupportedMediaTypes()));
         }
@@ -87,24 +83,15 @@ public class GlobalExceptionHandler {
                 HttpStatus.UNSUPPORTED_MEDIA_TYPE,
                 "Content-Type '" + exception.getContentType() + "' is not supported.");
         problemDetail.setTitle(HttpStatus.UNSUPPORTED_MEDIA_TYPE.getReasonPhrase());
-        return setRequestInstance(problemDetail, request);
+        return problemDetail;
     }
 
     @ExceptionHandler(PdfSizeLimitExceededException.class)
     @ResponseStatus(HttpStatus.CONTENT_TOO_LARGE)
-    ProblemDetail onException(PdfSizeLimitExceededException exception, HttpServletRequest request) {
+    ProblemDetail onException(PdfSizeLimitExceededException exception) {
         ProblemDetail problemDetail =
                 ProblemDetail.forStatusAndDetail(HttpStatusCode.valueOf(413), exception.getMessage());
         problemDetail.setTitle("Payload Too Large");
-        return setRequestInstance(problemDetail, request);
-    }
-
-    private static ProblemDetail setRequestInstance(ProblemDetail problemDetail, HttpServletRequest request) {
-        if (problemDetail.getInstance() == null) {
-            String requestPath =
-                    request.getRequestURI().substring(request.getContextPath().length());
-            problemDetail.setInstance(URI.create(requestPath));
-        }
         return problemDetail;
     }
 

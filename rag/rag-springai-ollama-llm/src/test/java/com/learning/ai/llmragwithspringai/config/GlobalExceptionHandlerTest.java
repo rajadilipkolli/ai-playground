@@ -30,7 +30,6 @@ class GlobalExceptionHandlerTest {
                 .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.title").value("Unsupported Media Type"))
                 .andExpect(jsonPath("$.detail").value("Content-Type 'text/plain' is not supported."))
-                .andExpect(jsonPath("$.instance").value("/supported"))
                 .andReturn()
                 .getResponse();
 
@@ -45,8 +44,7 @@ class GlobalExceptionHandlerTest {
                 .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(header().doesNotExist(HttpHeaders.ACCEPT))
                 .andExpect(jsonPath("$.title").value("Unsupported Media Type"))
-                .andExpect(jsonPath("$.detail").value("Content-Type 'null' is not supported."))
-                .andExpect(jsonPath("$.instance").value("/empty"));
+                .andExpect(jsonPath("$.detail").value("Content-Type 'null' is not supported."));
     }
 
     @RestController
