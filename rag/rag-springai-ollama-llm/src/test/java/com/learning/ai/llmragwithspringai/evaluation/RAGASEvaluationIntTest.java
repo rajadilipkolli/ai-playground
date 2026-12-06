@@ -7,6 +7,7 @@ import com.learning.ai.llmragwithspringai.model.request.AIChatRequest;
 import com.learning.ai.llmragwithspringai.model.response.AIChatResponse;
 import com.learning.ai.llmragwithspringai.model.response.RetrievalDiagnostic;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
@@ -22,11 +23,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.test.context.TestPropertySource;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@TestPropertySource(
-        properties = {
-            "rag.query.self-querying-enabled=false",
-            "rag.retrieval.similarityThreshold=0.0"
-        })
+@TestPropertySource(properties = {"rag.query.self-querying-enabled=false", "rag.retrieval.similarityThreshold=0.0"})
 class RAGASEvaluationIntTest extends AbstractIntegrationTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RAGASEvaluationIntTest.class);
@@ -49,7 +46,8 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
                 "profile",
                 "cricket_board",
                 "sports");
-        assertThat(seededDocumentCount).as("The RAG evaluation fixture should be seeded in the test vector store")
+        assertThat(seededDocumentCount)
+                .as("The RAG evaluation fixture should be seeded in the test vector store")
                 .isNotNull()
                 .isPositive();
         this.relevancyEvaluator = new RelevancyEvaluator(chatClientBuilder);
@@ -87,9 +85,9 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
         List<Document> documentList = contextList.stream().map(Document::new).toList();
         if (!entry.expectedContextKeywords().isEmpty()) {
             boolean contextMatchesExpectedKeywords = contextList.stream()
-                    .map(String::toLowerCase)
+                    .map(value -> value.toLowerCase(Locale.ROOT))
                     .anyMatch(context -> entry.expectedContextKeywords().stream()
-                            .map(String::toLowerCase)
+                            .map(value -> value.toLowerCase(Locale.ROOT))
                             .anyMatch(context::contains));
             assertThat(contextMatchesExpectedKeywords)
                     .as("Retrieved context for question '" + entry.question()

@@ -6,6 +6,7 @@ import com.learning.ai.llmragwithspringai.config.AbstractIntegrationTest;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -117,7 +118,7 @@ class RagEvaluationIntTest extends AbstractIntegrationTest {
                 boolean answerOk = entry.matchesAnswer(response);
                 boolean contextOk = entry.expectedContextKeywords().isEmpty()
                         || entry.expectedContextKeywords().stream()
-                                .anyMatch(k -> context.toLowerCase().contains(k.toLowerCase()));
+                                .anyMatch(k -> context.toLowerCase(Locale.ROOT).contains(k.toLowerCase(Locale.ROOT)));
                 if (answerOk && contextOk) {
                     passedEntries++;
                     LOGGER.info("Entry {} evaluation PASSED", i + 1);
