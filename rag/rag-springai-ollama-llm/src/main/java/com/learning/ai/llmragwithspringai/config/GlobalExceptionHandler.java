@@ -2,6 +2,7 @@ package com.learning.ai.llmragwithspringai.config;
 
 import com.learning.ai.llmragwithspringai.exception.PdfSizeLimitExceededException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.ConstraintViolationException;
 import java.net.URI;
 import java.util.Comparator;
@@ -9,10 +10,12 @@ import java.util.List;
 import java.util.Objects;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.util.MimeTypeUtils;
 import org.springframework.validation.FieldError;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -75,7 +78,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     @ResponseStatus(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
-    ProblemDetail onException(HttpMediaTypeNotSupportedException exception, HttpServletRequest request) {
+    ProblemDetail onException(
+            HttpMediaTypeNotSupportedException exception, HttpServletRequest request, HttpServletResponse response) {
+        if (!exception.getSupportedMediaTypes().isEmpty()) {
+            response.setHeader(HttpHeaders.ACCEPT, MimeTypeUtils.toString(exception.getSupportedMediaTypes()));
+        }
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.UNSUPPORTED_MEDIA_TYPE,
                 "Content-Type '" + exception.getContentType() + "' is not supported.");
