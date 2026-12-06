@@ -25,7 +25,7 @@ import org.springframework.test.context.TestPropertySource;
 @TestPropertySource(
         properties = {
             "rag.query.self-querying-enabled=false",
-            "rag.retrieval.similarityThreshold=0.50"
+            "rag.retrieval.similarityThreshold=0.0"
         })
 class RAGASEvaluationIntTest extends AbstractIntegrationTest {
 
