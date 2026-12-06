@@ -119,7 +119,8 @@ public class GlobalExceptionHandler implements ResponseBodyAdvice<Object> {
 
     private static ProblemDetail setRequestInstance(ProblemDetail problemDetail, HttpServletRequest request) {
         if (problemDetail.getInstance() == null) {
-            String requestPath = request.getRequestURI().substring(request.getContextPath().length());
+            String requestPath =
+                    request.getRequestURI().substring(request.getContextPath().length());
             problemDetail.setInstance(URI.create(requestPath));
         }
         return problemDetail;
