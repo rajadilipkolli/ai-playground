@@ -35,9 +35,7 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
 
     @BeforeAll
     void setUp() {
-        if (dataIndexerService.isEmpty()) {
-            dataIndexerService.loadData(pdfResource, "profile", "cricket_board", "sports");
-        }
+        dataIndexerService.loadData(pdfResource, "profile", "cricket_board", "sports");
         this.relevancyEvaluator = new RelevancyEvaluator(chatClientBuilder);
         this.faithfulnessEvaluator = new FaithfulnessEvaluator(chatClientBuilder);
         this.contextPrecisionEvaluator = new ContextPrecisionEvaluator(chatClientBuilder);
@@ -71,6 +69,11 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
                 : diagnostics.stream().map(RetrievalDiagnostic::text).toList();
 
         List<Document> documentList = contextList.stream().map(Document::new).toList();
+        if (!entry.expectedContextKeywords().isEmpty()) {
+            assertThat(documentList)
+                    .as("RAG pipeline should retrieve context for question: " + entry.question())
+                    .isNotEmpty();
+        }
         RagasEvaluationRequest evaluationRequest =
                 new RagasEvaluationRequest(entry.question(), documentList, responseText, entry.groundTruthAnswer());
 

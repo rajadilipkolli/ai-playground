@@ -50,7 +50,6 @@ class RagEvaluationIntTest extends AbstractIntegrationTest {
 
     @BeforeAll
     void setUp() throws IOException {
-        jdbcTemplate.execute("DELETE FROM vector_store");
         dataIndexerService.loadData(pdfResource, "profile", "cricket_board", "sports");
 
         // Initialize the RAG-enabled ChatClient with a vector store document retriever

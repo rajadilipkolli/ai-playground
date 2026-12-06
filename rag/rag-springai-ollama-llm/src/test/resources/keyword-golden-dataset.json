@@ -21,8 +21,8 @@
   },
   {
     "question": "What is Rohit Sharma's playing style?",
-    "expectedAnswerKeywords": ["aggressive", "style", "batting"],
-    "expectedContextKeywords": ["style", "batting", "technique"]
+    "expectedAnswerKeywords": ["right-handed batsman", "elegant timing", "six-hitting", "leadership"],
+    "expectedContextKeywords": ["Rohit", "Sharma"]
   },
   {
     "question": "Did Rohit Sharma win any ICC World Cups?",
