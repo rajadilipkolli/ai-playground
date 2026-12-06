@@ -21,6 +21,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.ChatClientResponse;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -154,9 +155,9 @@ public class AIChatService {
                                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, chatId))
                                 .tools(toolCallbacks);
 
-                        ChatClient.CallResponseSpec callResponse;
+                        ChatClientResponse chatClientResponse;
                         try {
-                            callResponse = callRequestSpec.call();
+                            chatClientResponse = callRequestSpec.call().chatClientResponse();
                         } catch (IllegalArgumentException e) {
                             if (guardrailsProperties.getFailureMessage() != null
                                     && e.getMessage() != null
@@ -166,7 +167,7 @@ public class AIChatService {
                             throw e;
                         }
 
-                        ChatResponse chatResponse = callResponse.chatResponse();
+                        ChatResponse chatResponse = chatClientResponse.chatResponse();
                         String aiResponse = "I'm sorry, I was unable to generate a response. Please try again.";
                         if (chatResponse != null
                                 && chatResponse.getResult() != null
@@ -183,8 +184,7 @@ public class AIChatService {
                             List<Document> docs = new ArrayList<>();
 
                             // 1. Get docs from Advisor (if it ran)
-                            Object advisorContext = callResponse.chatClientResponse()
-                                    .context()
+                            Object advisorContext = chatClientResponse.context()
                                     .get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT);
                             if (advisorContext instanceof List<?> advisorDocs) {
                                 advisorDocs.stream()
