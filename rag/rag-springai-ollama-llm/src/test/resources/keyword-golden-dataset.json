@@ -1,7 +1,8 @@
 [
   {
     "question": "Who is Rohit Sharma?",
-    "expectedAnswerKeywords": ["Rohit", "Sharma", "cricketer", "batsman"],
+    "expectedAnswerKeywords": ["Rohit", "Sharma"],
+    "expectedAnswerSynonymGroups": [["cricketer", "batsman"]],
     "expectedContextKeywords": ["Rohit", "Sharma", "cricket"]
   },
   {
@@ -11,42 +12,49 @@
   },
   {
     "question": "What are Rohit Sharma's major cricket achievements?",
-    "expectedAnswerKeywords": ["trophy", "championship", "award", "centuries"],
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["trophy", "championship", "award", "centuries"]],
     "expectedContextKeywords": ["trophy", "championship", "award", "won", "title"]
   },
   {
     "question": "Which cricket formats has Rohit Sharma played?",
-    "expectedAnswerKeywords": ["Test", "ODI", "T20", "international"],
+    "expectedAnswerKeywords": ["Test", "ODI", "T20"],
     "expectedContextKeywords": ["Test", "ODI", "T20", "format"]
   },
   {
     "question": "What is Rohit Sharma's playing style?",
-    "expectedAnswerKeywords": ["batsman", "timing", "six-hitting", "leadership"],
+    "expectedAnswerKeywords": ["batsman", "timing", "leadership"],
+    "expectedAnswerSynonymGroups": [["six-hitting", "hitting sixes", "power hitting"]],
     "expectedContextKeywords": ["batsman", "timing", "six-hitting", "leadership"]
   },
   {
     "question": "Did Rohit Sharma win any ICC World Cups?",
-    "expectedAnswerKeywords": ["World Cup", "ICC", "trophy", "championship"],
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["World Cup", "ICC", "trophy", "championship"]],
     "expectedContextKeywords": ["World Cup", "ICC", "2011", "2015", "2019"]
   },
   {
     "question": "What is Rohit Sharma's role in the Indian cricket team?",
-    "expectedAnswerKeywords": ["captain", "leader", "skipper", "opening"],
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["captain", "leader", "skipper", "opening"]],
     "expectedContextKeywords": ["captain", "leader", "team", "role"]
   },
   {
     "question": "How many centuries has Rohit Sharma scored?",
-    "expectedAnswerKeywords": ["century", "centuries", "hundred", "50"],
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["century", "centuries", "hundred", "50"]],
     "expectedContextKeywords": ["century", "centuries", "hundred", "runs", "score"]
   },
   {
     "question": "What are some facts about Rohit Sharma's family?",
-    "expectedAnswerKeywords": ["family", "wife", "personal"],
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["family", "wife", "personal"]],
     "expectedContextKeywords": ["family", "personal", "born", "childhood"]
   },
   {
     "question": "Tell me about something not mentioned in the document?",
-    "expectedAnswerKeywords": ["unclear", "unavailable", "limited", "information"],
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["unclear", "unavailable", "limited", "information"]],
     "expectedContextKeywords": []
   }
 ]

@@ -114,10 +114,7 @@ class RagEvaluationIntTest extends AbstractIntegrationTest {
                 LOGGER.debug("Generated response: {}", response);
                 LOGGER.debug("Retrieved context length: {} characters", context.length());
 
-                // At least one expected answer keyword and context keyword must appear
-                boolean answerOk = entry.expectedAnswerKeywords().isEmpty()
-                        || entry.expectedAnswerKeywords().stream()
-                                .anyMatch(k -> response.toLowerCase().contains(k.toLowerCase()));
+                boolean answerOk = entry.matchesAnswer(response);
                 boolean contextOk = entry.expectedContextKeywords().isEmpty()
                         || entry.expectedContextKeywords().stream()
                                 .anyMatch(k -> context.toLowerCase().contains(k.toLowerCase()));

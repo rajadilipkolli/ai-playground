@@ -37,16 +37,7 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
     @Test
     @Order(1)
     void uploadPdfContent() throws IOException, URISyntaxException {
-        given().multiPart("file", getPath("/Rohit_Gurunath_Sharma.pdf").toFile())
-                .queryParam("documentType", "profile")
-                .queryParam("owner", "cricket_board")
-                .queryParam("category", "sports")
-                .when()
-                .post("/api/data/v1/upload")
-                .then()
-                .statusCode(200)
-                .log()
-                .all();
+        uploadProfilePdf();
     }
 
     @Test
@@ -379,7 +370,9 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
 
     @Test
     @Order(152)
-    void testActuatorMetricsRagIngest() {
+    void testActuatorMetricsRagIngest() throws IOException, URISyntaxException {
+        uploadProfilePdf();
+
         given().when()
                 .get("/actuator/metrics/rag.ingest")
                 .then()
@@ -390,6 +383,8 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
     @Test
     @Order(153)
     void testActuatorMetricsRagCount() {
+        given().when().get("/api/data/v1/count").then().statusCode(200);
+
         given().when().get("/actuator/metrics/rag.count").then().statusCode(200).body("name", is("rag.count"));
     }
 
@@ -409,6 +404,19 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .body(containsString("rag_documents_ingested_total"))
                 .body(containsString("rag_cache_hits_total"))
                 .body(containsString("rag_cache_misses_total"));
+    }
+
+    private void uploadProfilePdf() throws IOException, URISyntaxException {
+        given().multiPart("file", getPath("/Rohit_Gurunath_Sharma.pdf").toFile())
+                .queryParam("documentType", "profile")
+                .queryParam("owner", "cricket_board")
+                .queryParam("category", "sports")
+                .when()
+                .post("/api/data/v1/upload")
+                .then()
+                .statusCode(200)
+                .log()
+                .all();
     }
 
     private Path getPath(String fileName) throws URISyntaxException, IOException {
