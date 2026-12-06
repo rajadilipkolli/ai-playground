@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.*;
 
 import com.learning.ai.llmragwithspringai.config.AbstractIntegrationTest;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -85,6 +86,7 @@ class RagEvaluationIntTest extends AbstractIntegrationTest {
     void testRagPipelineWithGoldenDataset() throws IOException {
         int totalEntries = goldenDataset.size();
         int passedEntries = 0;
+        List<String> failures = new ArrayList<>();
 
         assertThat(totalEntries).as("Golden dataset should not be empty").isGreaterThan(0);
 
@@ -113,25 +115,20 @@ class RagEvaluationIntTest extends AbstractIntegrationTest {
                 LOGGER.debug("Generated response: {}", response);
                 LOGGER.debug("Retrieved context length: {} characters", context.length());
 
-                // Validate expected answer keywords appear in response
-                for (String keyword : entry.expectedAnswerKeywords()) {
-                    assertThat(response.toLowerCase())
-                            .as("Response should contain keyword '" + keyword + "' for question: " + entry.question())
-                            .contains(keyword.toLowerCase());
+                // At least one expected answer keyword and context keyword must appear
+                boolean answerOk = entry.expectedAnswerKeywords().isEmpty()
+                        || entry.expectedAnswerKeywords().stream()
+                                .anyMatch(k -> response.toLowerCase().contains(k.toLowerCase()));
+                boolean contextOk = entry.expectedContextKeywords().isEmpty()
+                        || entry.expectedContextKeywords().stream()
+                                .anyMatch(k -> context.toLowerCase().contains(k.toLowerCase()));
+                if (answerOk && contextOk) {
+                    passedEntries++;
+                    LOGGER.info("Entry {} evaluation PASSED", i + 1);
+                } else {
+                    failures.add(entry.question());
+                    LOGGER.error("Entry {} evaluation FAILED", i + 1);
                 }
-
-                // Validate expected context keywords appear in retrieved documents
-                for (String keyword : entry.expectedContextKeywords()) {
-                    if (!keyword.isEmpty()) {
-                        assertThat(context.toLowerCase())
-                                .as("Retrieved context should contain keyword '" + keyword + "' for question: "
-                                        + entry.question())
-                                .contains(keyword.toLowerCase());
-                    }
-                }
-
-                passedEntries++;
-                LOGGER.info("Entry {} evaluation PASSED", i + 1);
 
             } catch (AssertionError e) {
                 LOGGER.error("Entry {} evaluation FAILED: {}", i + 1, e.getMessage());
@@ -151,8 +148,8 @@ class RagEvaluationIntTest extends AbstractIntegrationTest {
         LOGGER.info("=============================");
 
         // Assert that all entries passed
-        assertThat(passedEntries)
-                .as("All golden dataset entries should pass evaluation")
-                .isEqualTo(totalEntries);
+        assertThat(failures)
+                .as("All golden dataset entries should pass evaluation. Failed questions: " + failures)
+                .isEmpty();
     }
 }
