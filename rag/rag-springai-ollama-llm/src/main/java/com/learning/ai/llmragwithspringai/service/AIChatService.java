@@ -183,10 +183,14 @@ public class AIChatService {
                             List<Document> docs = new ArrayList<>();
 
                             // 1. Get docs from Advisor (if it ran)
-                            List<Document> advisorDocs =
-                                    chatResponse.getMetadata().get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT);
-                            if (advisorDocs != null) {
-                                docs.addAll(advisorDocs);
+                            Object advisorContext = callResponse.chatClientResponse()
+                                    .context()
+                                    .get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT);
+                            if (advisorContext instanceof List<?> advisorDocs) {
+                                advisorDocs.stream()
+                                        .filter(Document.class::isInstance)
+                                        .map(Document.class::cast)
+                                        .forEach(docs::add);
                             }
 
                             // 2. Get docs from Tool (if it ran)

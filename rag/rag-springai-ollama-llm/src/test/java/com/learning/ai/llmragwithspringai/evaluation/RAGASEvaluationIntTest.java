@@ -22,7 +22,11 @@ import org.springframework.core.io.Resource;
 import org.springframework.test.context.TestPropertySource;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@TestPropertySource(properties = "rag.query.self-querying-enabled=false")
+@TestPropertySource(
+        properties = {
+            "rag.query.self-querying-enabled=false",
+            "rag.retrieval.similarityThreshold=0.50"
+        })
 class RAGASEvaluationIntTest extends AbstractIntegrationTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RAGASEvaluationIntTest.class);
