@@ -184,8 +184,8 @@ public class AIChatService {
                             List<Document> docs = new ArrayList<>();
 
                             // 1. Get docs from Advisor (if it ran)
-                            Object advisorContext = chatClientResponse.context()
-                                    .get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT);
+                            Object advisorContext =
+                                    chatClientResponse.context().get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT);
                             if (advisorContext instanceof List<?> advisorDocs) {
                                 advisorDocs.stream()
                                         .filter(Document.class::isInstance)
