@@ -1,6 +1,6 @@
 package com.learning.ai.llmragwithspringai.evaluation;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import com.learning.ai.llmragwithspringai.config.AbstractIntegrationTest;
 import java.io.IOException;

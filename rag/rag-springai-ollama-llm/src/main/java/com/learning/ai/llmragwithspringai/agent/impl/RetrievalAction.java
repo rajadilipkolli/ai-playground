@@ -3,6 +3,7 @@ package com.learning.ai.llmragwithspringai.agent.impl;
 import com.learning.ai.llmragwithspringai.model.response.RetrievalDiagnostic;
 import java.util.List;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.rag.Query;
 import org.springframework.ai.rag.retrieval.search.DocumentRetriever;
 
 public class RetrievalAction {
@@ -15,7 +16,7 @@ public class RetrievalAction {
     }
 
     public List<Document> retrieve(String queryText) {
-        org.springframework.ai.rag.Query query = new org.springframework.ai.rag.Query(queryText);
+        Query query = new Query(queryText);
         List<Document> docs = documentRetriever.retrieve(query);
         if (docs.size() > topK) {
             return docs.subList(0, topK);

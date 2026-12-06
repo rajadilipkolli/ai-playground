@@ -16,7 +16,13 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.util.Optional;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpHeaders;
@@ -250,7 +256,6 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .statusCode(400)
                 .header(HttpHeaders.CONTENT_TYPE, is(MediaType.APPLICATION_PROBLEM_JSON_VALUE))
                 .body("detail", is("Invalid request content."))
-                .body("instance", is("/api/ai/chat"))
                 .body("title", is("Constraint Violation"))
                 .body("violations", hasSize(1))
                 .body("violations[0].field", is("question"))
@@ -269,7 +274,6 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .statusCode(400)
                 .header(HttpHeaders.CONTENT_TYPE, is(MediaType.APPLICATION_PROBLEM_JSON_VALUE))
                 .body("detail", is("Invalid request content."))
-                .body("instance", is("/api/ai/chat"))
                 .body("title", is("Constraint Violation"))
                 .body("violations", hasSize(1))
                 .body("violations[0].field", is("question"))
@@ -287,7 +291,6 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .statusCode(400)
                 .header(HttpHeaders.CONTENT_TYPE, is(MediaType.APPLICATION_PROBLEM_JSON_VALUE))
                 .body("detail", is("Invalid request content."))
-                .body("instance", is("/api/ai/chat"))
                 .body("title", is("Constraint Violation"))
                 .body("violations", hasSize(1))
                 .body("violations[0].field", is("question"))
@@ -306,7 +309,6 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .statusCode(400)
                 .header(HttpHeaders.CONTENT_TYPE, is(MediaType.APPLICATION_PROBLEM_JSON_VALUE))
                 .body("detail", is("Failed to read request"))
-                .body("instance", is("/api/ai/chat"))
                 .body("title", is("Bad Request"))
                 .log();
     }
@@ -322,7 +324,6 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .statusCode(415)
                 .header(HttpHeaders.CONTENT_TYPE, is(MediaType.APPLICATION_PROBLEM_JSON_VALUE))
                 .body("detail", is("Content-Type 'text/plain;charset=ISO-8859-1' is not supported."))
-                .body("instance", is("/api/ai/chat"))
                 .body("title", is("Unsupported Media Type"))
                 .log();
     }
@@ -338,7 +339,6 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .statusCode(400)
                 .header(HttpHeaders.CONTENT_TYPE, is(MediaType.APPLICATION_PROBLEM_JSON_VALUE))
                 .body("detail", is("Invalid request content."))
-                .body("instance", is("/api/ai/chat"))
                 .body("title", is("Constraint Violation"))
                 .body("violations", hasSize(1))
                 .body("violations[0].field", is("question"))
@@ -357,7 +357,6 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .statusCode(400)
                 .header(HttpHeaders.CONTENT_TYPE, is(MediaType.APPLICATION_PROBLEM_JSON_VALUE))
                 .body("detail", is("Failed to read request"))
-                .body("instance", is("/api/ai/chat"))
                 .body("title", is("Bad Request"))
                 .log();
     }

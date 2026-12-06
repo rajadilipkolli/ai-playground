@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.assertj.core.data.Offset;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.rag.Query;
@@ -47,8 +48,8 @@ class RRFDocumentJoinerTest {
                 .getMetadata()
                 .get("rrf_score");
 
-        assertThat(score1).isCloseTo(1.0 / 61, org.assertj.core.data.Offset.offset(0.0001));
-        assertThat(score2).isCloseTo(1.0 / 61, org.assertj.core.data.Offset.offset(0.0001));
+        assertThat(score1).isCloseTo(1.0 / 61, Offset.offset(0.0001));
+        assertThat(score2).isCloseTo(1.0 / 61, Offset.offset(0.0001));
     }
 
     @Test
@@ -74,7 +75,7 @@ class RRFDocumentJoinerTest {
 
         double expectedScore = (1.0 / 61) + (1.0 / 61);
         assertThat((Double) result.get(0).getMetadata().get("rrf_score"))
-                .isCloseTo(expectedScore, org.assertj.core.data.Offset.offset(0.0001));
+                .isCloseTo(expectedScore, Offset.offset(0.0001));
     }
 
     @Test

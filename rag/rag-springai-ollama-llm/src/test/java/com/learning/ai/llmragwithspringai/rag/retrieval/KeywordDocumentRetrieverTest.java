@@ -14,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.rag.Query;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import tools.jackson.databind.json.JsonMapper;
@@ -60,9 +61,7 @@ class KeywordDocumentRetrieverTest {
 
         ScopedValue.where(
                         FilterContext.FILTER_EXPRESSION,
-                        new org.springframework.ai.vectorstore.filter.FilterExpressionBuilder()
-                                .eq("category", "tech")
-                                .build())
+                        new FilterExpressionBuilder().eq("category", "tech").build())
                 .run(() -> {
                     List<Document> results = retriever.retrieve(query);
                     assertThat(results).hasSize(1);
