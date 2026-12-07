@@ -12,10 +12,11 @@ import com.learning.ai.llmragwithspringai.config.AbstractIntegrationTest;
 import com.learning.ai.llmragwithspringai.model.request.AIChatRequest;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.net.URISyntaxException;
-import java.nio.file.Path;
 import java.util.Optional;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -33,7 +34,7 @@ import org.springframework.http.MediaType;
 @TestMethodOrder(value = MethodOrderer.OrderAnnotation.class)
 class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
 
-    private static final String FIXTURE_FILENAME = "Rohit_Gurunath_Sharma.pdf";
+    private static final String FIXTURE_FILENAME = "application-rohit-sharma.pdf";
     private static final String DOCUMENT_TYPE = "app_profile";
     private static final String OWNER = "app_cricket_board";
     private static final String CATEGORY = "app_sports";
@@ -42,9 +43,19 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
     private int localServerPort;
 
     private int initialVectorStoreCount;
+    private byte[] profilePdf;
 
     @BeforeAll
-    void setUp() {
+    void setUp() throws IOException {
+        // Chunk IDs include the file hash. Give this suite distinct PDF bytes while retaining the same text.
+        try (PDDocument document =
+                Loader.loadPDF(new ClassPathResource("Rohit_Gurunath_Sharma.pdf").getContentAsByteArray())) {
+            document.getDocumentInformation().setTitle("Application integration test fixture");
+            ByteArrayOutputStream fixture = new ByteArrayOutputStream();
+            document.save(fixture);
+            profilePdf = fixture.toByteArray();
+        }
+
         RestAssured.port = localServerPort;
         deleteFixtureRows();
         Integer count = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM vector_store", Integer.class);
@@ -58,7 +69,7 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
 
     @Test
     @Order(1)
-    void uploadPdfContent() throws IOException, URISyntaxException {
+    void uploadPdfContent() {
         uploadProfilePdf();
     }
 
@@ -385,7 +396,7 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
 
     @Test
     @Order(152)
-    void testActuatorMetricsRagIngest() throws IOException, URISyntaxException {
+    void testActuatorMetricsRagIngest() {
         uploadProfilePdf();
 
         given().when()
@@ -430,8 +441,8 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 CATEGORY);
     }
 
-    private void uploadProfilePdf() throws IOException, URISyntaxException {
-        given().multiPart("file", getPath("/Rohit_Gurunath_Sharma.pdf").toFile())
+    private void uploadProfilePdf() {
+        given().multiPart("file", FIXTURE_FILENAME, profilePdf, MediaType.APPLICATION_PDF_VALUE)
                 .queryParam("documentType", DOCUMENT_TYPE)
                 .queryParam("owner", OWNER)
                 .queryParam("category", CATEGORY)
@@ -441,9 +452,5 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .statusCode(200)
                 .log()
                 .all();
-    }
-
-    private Path getPath(String fileName) throws URISyntaxException, IOException {
-        return Path.of(new ClassPathResource(fileName).getURL().toURI());
     }
 }
