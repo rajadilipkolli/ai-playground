@@ -1,0 +1,48 @@
+[
+  {
+    "question": "Who is Rohit Sharma?",
+    "expectedAnswerKeywords": ["Rohit", "Sharma"],
+    "expectedAnswerSynonymGroups": [["cricketer", "batsman"]],
+    "expectedContextKeywords": ["Rohit", "Sharma", "cricket"]
+  },
+  {
+    "question": "When was Rohit Sharma born?",
+    "expectedAnswerKeywords": ["April", "30", "1987"],
+    "expectedContextKeywords": ["born", "April", "1987"]
+  },
+  {
+    "question": "What are Rohit Sharma's major cricket achievements?",
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["trophy", "championship", "award", "centuries"]],
+    "expectedContextKeywords": ["trophy", "championship", "award", "won", "title"]
+  },
+  {
+    "question": "Which cricket formats has Rohit Sharma played?",
+    "expectedAnswerKeywords": ["Test", "ODI", "T20"],
+    "expectedContextKeywords": ["Test", "ODI", "T20", "format"]
+  },
+  {
+    "question": "What is Rohit Sharma's playing style?",
+    "expectedAnswerKeywords": ["batsman", "timing", "leadership"],
+    "expectedAnswerSynonymGroups": [["six-hitting", "hitting sixes", "power hitting"]],
+    "expectedContextKeywords": ["batsman", "timing", "six-hitting", "leadership"]
+  },
+  {
+    "question": "What is Rohit Sharma's role in the Indian cricket team?",
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["captain", "leader", "skipper", "opening"]],
+    "expectedContextKeywords": ["captain", "leader", "team", "role"]
+  },
+  {
+    "question": "What are some facts about Rohit Sharma's family?",
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["family", "wife", "personal"]],
+    "expectedContextKeywords": ["family", "personal", "born", "childhood"]
+  },
+  {
+    "question": "Tell me about something not mentioned in the document?",
+    "expectedAnswerKeywords": [],
+    "expectedAnswerSynonymGroups": [["unclear", "unavailable", "limited", "information"]],
+    "expectedContextKeywords": []
+  }
+]

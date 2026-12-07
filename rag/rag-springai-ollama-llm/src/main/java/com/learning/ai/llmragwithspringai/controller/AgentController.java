@@ -5,6 +5,7 @@ import com.learning.ai.llmragwithspringai.agent.api.AgentResult;
 import com.learning.ai.llmragwithspringai.agent.api.Orchestrator;
 import com.learning.ai.llmragwithspringai.model.request.AgentRunRequest;
 import jakarta.validation.Valid;
+import java.util.Map;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -37,7 +38,7 @@ public class AgentController {
             return ResponseEntity.ok(result);
         } catch (RuntimeException e) {
             return ResponseEntity.internalServerError()
-                    .body(java.util.Map.of(
+                    .body(Map.of(
                             "error",
                             "Agent execution failed",
                             "message",

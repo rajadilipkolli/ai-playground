@@ -26,7 +26,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
@@ -84,7 +86,7 @@ class DataIndexerServiceTest {
         lenient().when(meterRegistry.timer(anyString())).thenReturn(timer);
         lenient().when(meterRegistry.counter(anyString())).thenReturn(counter);
 
-        chatClient = mock(ChatClient.class, org.mockito.Mockito.RETURNS_DEEP_STUBS);
+        chatClient = mock(ChatClient.class, Mockito.RETURNS_DEEP_STUBS);
         lenient().when(chatClientBuilder.build()).thenReturn(chatClient);
         RagIngestionProperties.Pdf pdfProps = new RagIngestionProperties.Pdf();
         pdfProps.setTopPagesToSkip(0);
@@ -97,7 +99,7 @@ class DataIndexerServiceTest {
                     return null;
                 })
                 .when(transactionTemplate)
-                .executeWithoutResult(org.mockito.ArgumentMatchers.any());
+                .executeWithoutResult(ArgumentMatchers.any());
 
         dataIndexerService = new DataIndexerService(
                 tokenTextSplitter,

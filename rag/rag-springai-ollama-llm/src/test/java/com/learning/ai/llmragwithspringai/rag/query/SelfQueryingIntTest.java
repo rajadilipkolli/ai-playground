@@ -4,8 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.learning.ai.llmragwithspringai.config.AbstractIntegrationTest;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 
 class SelfQueryingIntTest extends AbstractIntegrationTest {
+
+    @Autowired
+    private QueryAnalyzer queryAnalyzer;
 
     @Test
     void shouldAnalyzeQueryUsingOllama() {

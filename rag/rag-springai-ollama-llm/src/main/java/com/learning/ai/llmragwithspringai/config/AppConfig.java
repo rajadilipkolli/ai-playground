@@ -150,7 +150,7 @@ public class AppConfig {
     @Bean
     @ConditionalOnProperty(name = "rag.retrieval.mode", havingValue = "hybrid", matchIfMissing = true)
     DocumentRetriever hybridDocumentRetriever(
-            org.springframework.beans.factory.ObjectProvider<CacheManager> cacheManagerProvider,
+            ObjectProvider<CacheManager> cacheManagerProvider,
             JdbcTemplate jdbcTemplate,
             JsonMapper jsonMapper,
             VectorStore vectorStore,

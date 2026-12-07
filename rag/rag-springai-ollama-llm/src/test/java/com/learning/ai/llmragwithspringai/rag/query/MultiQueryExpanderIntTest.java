@@ -6,9 +6,18 @@ import com.learning.ai.llmragwithspringai.config.AbstractIntegrationTest;
 import com.learning.ai.llmragwithspringai.config.properties.RagQueryProperties;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.ai.rag.Query;
+import org.springframework.beans.factory.annotation.Autowired;
 
 class MultiQueryExpanderIntTest extends AbstractIntegrationTest {
+
+    @Autowired
+    private OllamaChatModel ollamaChatModel;
+
+    @Autowired
+    private RagQueryProperties queryProperties;
 
     @Test
     void shouldGenerateQueryVariationsThroughOllama() {
@@ -16,7 +25,14 @@ class MultiQueryExpanderIntTest extends AbstractIntegrationTest {
         properties.getMultiquery().setEnabled(true);
         properties.getMultiquery().setVariations(2);
 
-        MultiQueryExpander transformer = new MultiQueryExpander(chatClientBuilder, properties);
+        ChatClient.Builder queryClientBuilder = chatClientBuilder.clone();
+        String queryModel = queryProperties.getModel();
+        if (queryModel != null && !queryModel.isBlank()) {
+            queryClientBuilder.defaultOptions(
+                    ollamaChatModel.getOptions().mutate().model(queryModel));
+        }
+
+        MultiQueryExpander transformer = new MultiQueryExpander(queryClientBuilder, properties);
 
         Query originalQuery = new Query("What is the best way to optimize a Postgres database?");
         List<Query> results = transformer.expand(originalQuery);

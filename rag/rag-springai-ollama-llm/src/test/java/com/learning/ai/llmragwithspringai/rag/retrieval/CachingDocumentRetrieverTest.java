@@ -2,7 +2,10 @@ package com.learning.ai.llmragwithspringai.rag.retrieval;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.util.List;
@@ -11,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.rag.Query;
 import org.springframework.ai.rag.retrieval.search.DocumentRetriever;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
 
@@ -51,16 +55,12 @@ class CachingDocumentRetrieverTest {
 
         ScopedValue.where(
                         FilterContext.FILTER_EXPRESSION,
-                        new org.springframework.ai.vectorstore.filter.FilterExpressionBuilder()
-                                .eq("type", "A")
-                                .build())
+                        new FilterExpressionBuilder().eq("type", "A").build())
                 .run(() -> retriever.retrieve(query));
 
         ScopedValue.where(
                         FilterContext.FILTER_EXPRESSION,
-                        new org.springframework.ai.vectorstore.filter.FilterExpressionBuilder()
-                                .eq("type", "B")
-                                .build())
+                        new FilterExpressionBuilder().eq("type", "B").build())
                 .run(() -> retriever.retrieve(query));
 
         verify(delegate, times(2)).retrieve(any());

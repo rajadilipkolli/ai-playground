@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -318,8 +319,7 @@ public class DataIndexerService {
                     if (bottomLinesToDelete > 0) {
                         String[] lines = text.split("\r?\n");
                         if (lines.length > bottomLinesToDelete) {
-                            text = String.join(
-                                    "\n", java.util.Arrays.copyOfRange(lines, 0, lines.length - bottomLinesToDelete));
+                            text = String.join("\n", Arrays.copyOfRange(lines, 0, lines.length - bottomLinesToDelete));
                         } else {
                             text = "";
                         }
