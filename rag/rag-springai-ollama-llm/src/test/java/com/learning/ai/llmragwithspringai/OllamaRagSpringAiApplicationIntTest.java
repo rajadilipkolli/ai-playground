@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.util.Optional;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.MethodOrderer;
@@ -32,12 +33,27 @@ import org.springframework.http.MediaType;
 @TestMethodOrder(value = MethodOrderer.OrderAnnotation.class)
 class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
 
+    private static final String FIXTURE_FILENAME = "Rohit_Gurunath_Sharma.pdf";
+    private static final String DOCUMENT_TYPE = "app_profile";
+    private static final String OWNER = "app_cricket_board";
+    private static final String CATEGORY = "app_sports";
+
     @LocalServerPort
     private int localServerPort;
+
+    private int initialVectorStoreCount;
 
     @BeforeAll
     void setUp() {
         RestAssured.port = localServerPort;
+        deleteFixtureRows();
+        Integer count = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM vector_store", Integer.class);
+        this.initialVectorStoreCount = count != null ? count : 0;
+    }
+
+    @AfterAll
+    void tearDown() {
+        deleteFixtureRows();
     }
 
     @Test
@@ -67,7 +83,7 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .get("/api/data/v1/count")
                 .then()
                 .statusCode(200)
-                .body("count", is(2))
+                .body("count", is(initialVectorStoreCount + 2))
                 .log()
                 .all();
     }
@@ -89,7 +105,7 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
     void testRag() {
         given().contentType(ContentType.JSON)
                 .body(new AIChatRequest(
-                        "Is Rohit Sharma batsman?", "profile", "cricket_board", "sports", "test-rag-session-1", null))
+                        "Is Rohit Sharma batsman?", DOCUMENT_TYPE, OWNER, CATEGORY, "test-rag-session-1", null))
                 .when()
                 .post("/api/ai/chat")
                 .then()
@@ -105,7 +121,7 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
         given().contentType(ContentType.JSON)
                 .body(new AIChatRequest(
                         "Does Rohit Sharma play for Chennai Super Kings?",
-                        "profile",
+                        DOCUMENT_TYPE,
                         null,
                         null,
                         "test-rag-session-2",
@@ -124,7 +140,7 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
     @DisplayName("should fetch from Cache")
     void testRagWithDiagnostics() {
         given().contentType(ContentType.JSON)
-                .body(new AIChatRequest("Is Rohit Sharma batsman?", null, null, "sports", "test-rag-diag", null))
+                .body(new AIChatRequest("Is Rohit Sharma batsman?", null, null, CATEGORY, "test-rag-diag", null))
                 .queryParam("includeDiagnostics", true)
                 .when()
                 .post("/api/ai/chat")
@@ -141,7 +157,7 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
     void testRagWithMetadataFilter() {
         given().contentType(ContentType.JSON)
                 .body(new AIChatRequest(
-                        "Is Rohit Sharma batsman?", "profile", "cricket_board", "sports", "test-rag-filter", null))
+                        "Is Rohit Sharma batsman?", DOCUMENT_TYPE, OWNER, CATEGORY, "test-rag-filter", null))
                 .when()
                 .post("/api/ai/chat")
                 .then()
@@ -200,9 +216,9 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
         given().contentType(ContentType.JSON)
                 .body(new AIChatRequest(
                         "Find information about Rohit Sharma using the knowledge search tool.",
-                        "profile",
-                        "cricket_board",
-                        "sports",
+                        DOCUMENT_TYPE,
+                        OWNER,
+                        CATEGORY,
                         "test-rag-know",
                         null))
                 .when()
@@ -405,11 +421,20 @@ class OllamaRagSpringAiApplicationIntTest extends AbstractIntegrationTest {
                 .body(containsString("rag_cache_misses_total"));
     }
 
+    private void deleteFixtureRows() {
+        jdbcTemplate.update(
+                "DELETE FROM vector_store WHERE metadata->>'source_filename' = ? AND metadata->>'documentType' = ? AND metadata->>'owner' = ? AND metadata->>'category' = ?",
+                FIXTURE_FILENAME,
+                DOCUMENT_TYPE,
+                OWNER,
+                CATEGORY);
+    }
+
     private void uploadProfilePdf() throws IOException, URISyntaxException {
         given().multiPart("file", getPath("/Rohit_Gurunath_Sharma.pdf").toFile())
-                .queryParam("documentType", "profile")
-                .queryParam("owner", "cricket_board")
-                .queryParam("category", "sports")
+                .queryParam("documentType", DOCUMENT_TYPE)
+                .queryParam("owner", OWNER)
+                .queryParam("category", CATEGORY)
                 .when()
                 .post("/api/data/v1/upload")
                 .then()

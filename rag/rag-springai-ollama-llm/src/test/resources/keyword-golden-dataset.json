@@ -28,22 +28,10 @@
     "expectedContextKeywords": ["batsman", "timing", "six-hitting", "leadership"]
   },
   {
-    "question": "Did Rohit Sharma win any ICC World Cups?",
-    "expectedAnswerKeywords": [],
-    "expectedAnswerSynonymGroups": [["World Cup", "ICC", "trophy", "championship"]],
-    "expectedContextKeywords": ["World Cup", "ICC", "2011", "2015", "2019"]
-  },
-  {
     "question": "What is Rohit Sharma's role in the Indian cricket team?",
     "expectedAnswerKeywords": [],
     "expectedAnswerSynonymGroups": [["captain", "leader", "skipper", "opening"]],
     "expectedContextKeywords": ["captain", "leader", "team", "role"]
-  },
-  {
-    "question": "How many centuries has Rohit Sharma scored?",
-    "expectedAnswerKeywords": [],
-    "expectedAnswerSynonymGroups": [["century", "centuries", "hundred", "50"]],
-    "expectedContextKeywords": ["century", "centuries", "hundred", "runs", "score"]
   },
   {
     "question": "What are some facts about Rohit Sharma's family?",

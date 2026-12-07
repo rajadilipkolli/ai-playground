@@ -29,6 +29,8 @@ public class TestOllamaRagSpringAiApplication {
 
     public static OllamaContainer createOllamaContainer() {
         return new OllamaContainer(DockerImageName.parse("ollama/ollama"))
-                .withFileSystemBind(System.getProperty("user.home") + "/.ollama", "/root/.ollama", BindMode.READ_WRITE);
+                .withFileSystemBind(System.getProperty("user.home") + "/.ollama", "/root/.ollama", BindMode.READ_WRITE)
+                .withEnv("OLLAMA_KEEP_ALIVE", "30m")
+                .withEnv("OLLAMA_MAX_LOADED_MODELS", "3");
     }
 }

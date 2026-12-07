@@ -98,26 +98,23 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
         RagasEvaluationRequest evaluationRequest =
                 new RagasEvaluationRequest(entry.question(), documentList, responseText, entry.groundTruthAnswer());
 
-        // 2. Evaluate
-        EvaluationResponse relevancyResponse = relevancyEvaluator.evaluate(evaluationRequest);
-        EvaluationResponse faithfulnessResponse = faithfulnessEvaluator.evaluate(evaluationRequest);
-        EvaluationResponse contextPrecisionResponse = contextPrecisionEvaluator.evaluate(evaluationRequest);
-        EvaluationResponse contextRecallResponse = contextRecallEvaluator.evaluate(evaluationRequest);
-
-        // 3. Asserts
+        // 2. Evaluate & 3. Asserts
         if (!entry.expectedContextKeywords().isEmpty()) {
             // Factual questions
             // Relevancy metrics are checked strictly unless skipped by CI explicitly.
             if (!Boolean.parseBoolean(System.getProperty("skip.relevancy.check", "true"))) {
+                EvaluationResponse relevancyResponse = relevancyEvaluator.evaluate(evaluationRequest);
                 assertThat(relevancyResponse.isPass())
                         .as("Relevancy evaluation should pass")
                         .isTrue();
             }
 
+            EvaluationResponse faithfulnessResponse = faithfulnessEvaluator.evaluate(evaluationRequest);
             assertThat(faithfulnessResponse.isPass())
                     .as("Faithfulness evaluation should pass (Score: " + faithfulnessResponse.getScore() + ")")
                     .isTrue();
 
+            EvaluationResponse contextPrecisionResponse = contextPrecisionEvaluator.evaluate(evaluationRequest);
             assertThat(contextPrecisionResponse.isPass())
                     .as("Context Precision evaluation should pass for question '" + entry.question()
                             + "' with retrieved contexts " + contextList
@@ -125,6 +122,7 @@ class RAGASEvaluationIntTest extends AbstractIntegrationTest {
                     .isTrue();
         }
 
+        EvaluationResponse contextRecallResponse = contextRecallEvaluator.evaluate(evaluationRequest);
         if (entry.groundTruthAnswer() != null && !entry.groundTruthAnswer().isBlank()) {
             assertThat(contextRecallResponse.isPass())
                     .as("Context Recall evaluation should pass (Score: " + contextRecallResponse.getScore() + ")")

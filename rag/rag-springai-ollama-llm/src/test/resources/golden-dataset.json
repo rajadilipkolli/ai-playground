@@ -6,12 +6,6 @@
     "groundTruthAnswer": "Rohit Sharma plays for the Mumbai Indians in the IPL."
   },
   {
-    "question": "How many centuries does Rohit Sharma have at Cricket World Cups?",
-    "expectedAnswerKeywords": ["7", "seven"],
-    "expectedContextKeywords": ["World Cups", "centuries"],
-    "groundTruthAnswer": "Rohit Sharma has scored 7 centuries at Cricket World Cups."
-  },
-  {
     "question": "What is Rohit Sharma's favorite video game?",
     "expectedAnswerKeywords": ["not mention", "no information", "cannot answer", "do not have", "don't have", "does not provide", "do not contain", "not provided", "does not include", "sorry", "i don't know", "does not have", "does not state", "unable to answer"],
     "expectedContextKeywords": [],

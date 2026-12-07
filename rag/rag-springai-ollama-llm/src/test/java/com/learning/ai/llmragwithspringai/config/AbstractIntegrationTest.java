@@ -18,7 +18,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(
         webEnvironment = RANDOM_PORT,
-        properties = {"spring.ai.ollama.init.timeout=15m"})
+        properties = {"spring.ai.ollama.init.timeout=15m", "spring.ai.ollama.chat.num-predict=256"})
 public abstract class AbstractIntegrationTest {
 
     @ServiceConnection
