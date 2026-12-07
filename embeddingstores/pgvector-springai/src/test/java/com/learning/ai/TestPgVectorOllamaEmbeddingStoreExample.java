@@ -3,10 +3,10 @@ package com.learning.ai;
 import com.learning.ai.config.ContainersConfig;
 import org.springframework.boot.SpringApplication;
 
-public class TestPgVectorOpenAIEmbeddingStoreExample {
+public class TestPgVectorOllamaEmbeddingStoreExample {
 
-    public static void main(String[] args) {
-        SpringApplication.from(PgVectorOpenAIEmbeddingStoreExample::main)
+    static void main(String[] args) {
+        SpringApplication.from(PgVectorOllamaEmbeddingStoreExample::main)
                 .with(ContainersConfig.class)
                 .run(args);
     }

@@ -4,7 +4,7 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.not;
 
-import com.learning.ai.PgVectorOpenAIEmbeddingStoreExample;
+import com.learning.ai.PgVectorOllamaEmbeddingStoreExample;
 import com.learning.ai.config.ContainersConfig;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeAll;
@@ -15,7 +15,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        classes = {PgVectorOpenAIEmbeddingStoreExample.class, ContainersConfig.class})
+        classes = {PgVectorOllamaEmbeddingStoreExample.class, ContainersConfig.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class QueryControllerTest {
 
