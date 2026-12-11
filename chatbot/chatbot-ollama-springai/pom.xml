@@ -99,6 +99,7 @@
 			<groupId>io.rest-assured</groupId>
 			<artifactId>rest-assured</artifactId>
 			<scope>test</scope>
+			<version>${rest-assured.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>io.rest-assured</groupId>
@@ -142,11 +143,6 @@
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
-				<groupId>io.rest-assured</groupId>
-				<artifactId>rest-assured</artifactId>
-				<version>${rest-assured.version}</version>
-			</dependency>
-			<dependency>
 				<groupId>org.springframework.ai</groupId>
 				<artifactId>spring-ai-bom</artifactId>
 				<version>${spring-ai.version}</version>
@@ -175,11 +171,14 @@
 				<version>${spotless.version}</version>
 				<configuration>
 					<java>
-						<palantirJavaFormat>
-							<version>2.90.0</version>
-						</palantirJavaFormat>
-						<importOrder />
-						<removeUnusedImports />
+						<shortenFullyQualifiedTypes/>
+                        <importOrder />
+                        <removeUnusedImports />
+                        <expandWildcardImports/>
+                        <forbidWildcardImports/>
+                        <palantirJavaFormat>
+                            <version>2.103.0</version>
+                        </palantirJavaFormat>
 						<formatAnnotations />
 					</java>
 				</configuration>
