@@ -30,7 +30,7 @@ public class TestcontainersConfiguration {
     }
 
     public static LgtmStackContainer createLgtmStackContainer() {
-        return new LgtmStackContainer(DockerImageName.parse("grafana/otel-lgtm").withTag("0.42.0"))
+        return new LgtmStackContainer(DockerImageName.parse("grafana/otel-lgtm").withTag("0.43.0"))
                 .withStartupTimeout(Duration.ofMinutes(2));
     }
 }
