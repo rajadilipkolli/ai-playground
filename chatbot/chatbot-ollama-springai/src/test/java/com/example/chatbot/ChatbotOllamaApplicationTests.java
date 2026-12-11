@@ -3,8 +3,10 @@ package com.example.chatbot;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.containsStringIgnoringCase;
 import static org.hamcrest.Matchers.emptyOrNullString;
+import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.matchesPattern;
 import static org.hamcrest.Matchers.not;
 
@@ -126,8 +128,8 @@ class ChatbotOllamaApplicationTests {
                         RandomStringUtils.secure().nextAlphabetic(16))
                 .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body("title", org.hamcrest.Matchers.equalTo("Bad Request"))
-                .body("detail", org.hamcrest.Matchers.containsString("Invalid request content."));
+                .body("title", equalTo("Bad Request"))
+                .body("detail", containsString("Invalid request content."));
     }
 
     @Test
@@ -140,8 +142,6 @@ class ChatbotOllamaApplicationTests {
                         RandomStringUtils.secure().nextAlphabetic(16))
                 .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(
-                        "answer",
-                        org.hamcrest.Matchers.containsString("I'm sorry, but I cannot assist with that topic."));
+                .body("answer", containsString("I'm sorry, but I cannot assist with that topic."));
     }
 }
