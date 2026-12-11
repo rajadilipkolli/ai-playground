@@ -16,6 +16,7 @@
 
     <properties>
         <java.version>25</java.version>
+        <rest-assured.version>7.0.0</rest-assured.version>
         <langchain4j.version>1.24.0-beta34</langchain4j.version>
 
         <project.testresult.directory>${project.build.directory}/test-results</project.testresult.directory>
@@ -147,7 +148,13 @@
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
             <scope>test</scope>
-            <version>6.3.0</version>
+            <version>${rest-assured.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-path-gpath</artifactId>
+            <scope>test</scope>
+            <version>${rest-assured.version}</version>
         </dependency>
     </dependencies>
 

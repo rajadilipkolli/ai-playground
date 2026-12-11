@@ -3,6 +3,7 @@ package com.learning.ai;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasKey;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
@@ -76,7 +77,7 @@ class LLMRagWithSpringBootTest {
                 .statusCode(HttpStatus.SC_OK)
                 .body("response.name", is("Rohit Gurunath Sharma"))
                 .body("diagnostics", notNullValue())
-                .body("diagnostics.size()", org.hamcrest.Matchers.greaterThan(0))
+                .body("diagnostics.size()", greaterThan(0))
                 .log()
                 .all();
     }

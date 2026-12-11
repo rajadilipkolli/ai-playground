@@ -17,6 +17,7 @@
 
 	<properties>
 		<java.version>25</java.version>
+		<rest-assured.version>7.0.0</rest-assured.version>
 		<spotless.version>3.12.0</spotless.version>
 		<spring-ai.version>2.1.0</spring-ai.version>
 		<otelInstrumentation.version>2.10.0-alpha</otelInstrumentation.version>
@@ -98,6 +99,13 @@
 			<groupId>io.rest-assured</groupId>
 			<artifactId>rest-assured</artifactId>
 			<scope>test</scope>
+			<version>${rest-assured.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>json-path-gpath</artifactId>
+			<scope>test</scope>
+			<version>${rest-assured.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.ai</groupId>
@@ -135,11 +143,6 @@
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
-				<groupId>io.rest-assured</groupId>
-				<artifactId>rest-assured</artifactId>
-				<version>6.3.0</version>
-			</dependency>
-			<dependency>
 				<groupId>org.springframework.ai</groupId>
 				<artifactId>spring-ai-bom</artifactId>
 				<version>${spring-ai.version}</version>
@@ -168,11 +171,14 @@
 				<version>${spotless.version}</version>
 				<configuration>
 					<java>
-						<palantirJavaFormat>
-							<version>2.90.0</version>
-						</palantirJavaFormat>
-						<importOrder />
-						<removeUnusedImports />
+						<shortenFullyQualifiedTypes/>
+                        <importOrder />
+                        <removeUnusedImports />
+                        <expandWildcardImports/>
+                        <forbidWildcardImports/>
+                        <palantirJavaFormat>
+                            <version>2.103.0</version>
+                        </palantirJavaFormat>
 						<formatAnnotations />
 					</java>
 				</configuration>
