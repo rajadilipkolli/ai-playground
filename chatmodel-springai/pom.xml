@@ -15,6 +15,7 @@
 
     <properties>
         <java.version>25</java.version>
+        <rest-assured.version>7.0.0</rest-assured.version>
         <spring-ai.version>2.1.0</spring-ai.version>
         <spotless.version>3.12.0</spotless.version>
     </properties>
@@ -68,6 +69,12 @@
             <artifactId>rest-assured</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-path-gpath</artifactId>
+            <scope>test</scope>
+            <version>${rest-assured.version}</version>
+        </dependency>
 
     </dependencies>
 
@@ -76,7 +83,7 @@
             <dependency>
                 <groupId>io.rest-assured</groupId>
                 <artifactId>rest-assured</artifactId>
-                <version>7.0.0</version>
+                <version>${rest-assured.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.springframework.ai</groupId>

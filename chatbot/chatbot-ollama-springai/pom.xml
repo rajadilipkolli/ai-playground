@@ -17,6 +17,7 @@
 
 	<properties>
 		<java.version>25</java.version>
+		<rest-assured.version>7.0.0</rest-assured.version>
 		<spotless.version>3.12.0</spotless.version>
 		<spring-ai.version>2.1.0</spring-ai.version>
 		<otelInstrumentation.version>2.10.0-alpha</otelInstrumentation.version>
@@ -100,6 +101,12 @@
 			<scope>test</scope>
 		</dependency>
 		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>json-path-gpath</artifactId>
+			<scope>test</scope>
+			<version>${rest-assured.version}</version>
+		</dependency>
+		<dependency>
 			<groupId>org.springframework.ai</groupId>
 			<artifactId>spring-ai-spring-boot-testcontainers</artifactId>
 			<scope>test</scope>
@@ -137,7 +144,7 @@
 			<dependency>
 				<groupId>io.rest-assured</groupId>
 				<artifactId>rest-assured</artifactId>
-				<version>7.0.0</version>
+				<version>${rest-assured.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>org.springframework.ai</groupId>
