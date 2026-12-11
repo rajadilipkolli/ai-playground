@@ -15,13 +15,13 @@ import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.http.HttpStatus;
 import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(
@@ -53,7 +53,7 @@ class ChatbotOllamaApplicationTests {
                         "/api/ai/chat/{conversationId}",
                         RandomStringUtils.secure().nextAlphabetic(16))
                 .then()
-                .statusCode(HttpStatus.SC_OK)
+                .statusCode(HttpStatus.OK.value())
                 .contentType(ContentType.JSON)
                 .body(
                         "answer",
@@ -74,7 +74,7 @@ class ChatbotOllamaApplicationTests {
                 .when()
                 .post("/api/ai/chat/{conversationId}", aiChatResponse.conversationId())
                 .then()
-                .statusCode(HttpStatus.SC_OK)
+                .statusCode(HttpStatus.OK.value())
                 .contentType(ContentType.JSON)
                 .body("answer", allOf(not(emptyOrNullString()), containsStringIgnoringCase("Sachin")))
                 .log()
@@ -92,7 +92,7 @@ class ChatbotOllamaApplicationTests {
                 .when()
                 .post("/api/ai/chat/{conversationId}", conv1)
                 .then()
-                .statusCode(HttpStatus.SC_OK);
+                .statusCode(HttpStatus.OK.value());
 
         // Ask conv2 about the fact
         given().contentType(ContentType.JSON)
@@ -100,7 +100,7 @@ class ChatbotOllamaApplicationTests {
                 .when()
                 .post("/api/ai/chat/{conversationId}", conv2)
                 .then()
-                .statusCode(HttpStatus.SC_OK)
+                .statusCode(HttpStatus.OK.value())
                 .body("answer", not(containsStringIgnoringCase("green")))
                 .log()
                 .all(true);
@@ -113,7 +113,7 @@ class ChatbotOllamaApplicationTests {
                 .when()
                 .post("/api/ai/chat/") // Missing ID
                 .then()
-                .statusCode(HttpStatus.SC_NOT_FOUND);
+                .statusCode(HttpStatus.NOT_FOUND.value());
     }
 
     @Test
@@ -125,7 +125,7 @@ class ChatbotOllamaApplicationTests {
                         "/api/ai/chat/{conversationId}",
                         RandomStringUtils.secure().nextAlphabetic(16))
                 .then()
-                .statusCode(HttpStatus.SC_BAD_REQUEST)
+                .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body("title", org.hamcrest.Matchers.equalTo("Bad Request"))
                 .body("detail", org.hamcrest.Matchers.containsString("Invalid request content."));
     }
@@ -139,7 +139,7 @@ class ChatbotOllamaApplicationTests {
                         "/api/ai/chat/{conversationId}",
                         RandomStringUtils.secure().nextAlphabetic(16))
                 .then()
-                .statusCode(HttpStatus.SC_OK)
+                .statusCode(HttpStatus.OK.value())
                 .body(
                         "answer",
                         org.hamcrest.Matchers.containsString("I'm sorry, but I cannot assist with that topic."));
