@@ -23,7 +23,7 @@ public class TestcontainersConfiguration {
     PostgreSQLContainer postgresContainer() {
 
         PostgreSQLContainer container =
-                new PostgreSQLContainer("pgvector/pgvector:pg18").withStartupTimeout(Duration.ofMinutes(2));
+                new PostgreSQLContainer("pgvector/pgvector:pg19").withStartupTimeout(Duration.ofMinutes(2));
 
         container.start();
         container.followOutput(new Slf4jLogConsumer(POSTGRES_LOG));
@@ -34,7 +34,7 @@ public class TestcontainersConfiguration {
     @Bean
     DoclingServeContainer doclingServeContainer() {
         return new DoclingServeContainer(DoclingServeContainerConfig.builder()
-                .image("ghcr.io/docling-project/docling-serve:v1.41.0")
+                .image("ghcr.io/docling-project/docling-serve:v1.43.0")
                 .enableUi(true)
                 .build());
     }
